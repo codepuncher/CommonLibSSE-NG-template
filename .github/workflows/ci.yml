@@ -72,12 +72,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: jidicula/clang-format-action@654a770daa28443dd111d133e4083e21c1075674 # v4.18.0
+      - uses: jidicula/clang-format-action@66d8cc15d747754041095258163a80414bbf54ba # v4.19.0
         with:
           clang-format-version: '22'
           check-path: src
 
-      - uses: jidicula/clang-format-action@654a770daa28443dd111d133e4083e21c1075674 # v4.18.0
+      - uses: jidicula/clang-format-action@66d8cc15d747754041095258163a80414bbf54ba # v4.19.0
         with:
           clang-format-version: '22'
           check-path: test
@@ -114,7 +114,7 @@ jobs:
           cache-prefix: vcpkg-tests
 
       - name: Configure and Build Tests
-        uses: lukka/run-cmake@5d55ea7949e25f69f0ecb516d8d572297e03a956 # v10.9
+        uses: lukka/run-cmake@76658db15ceac8e3f1de7c7f700a7d824914048a # v10.10
         with:
           configurePreset: test-windows
           buildPreset: test-windows
@@ -186,7 +186,7 @@ jobs:
         uses: ./.github/actions/setup-vcpkg
 
       - name: Configure and Build
-        uses: lukka/run-cmake@5d55ea7949e25f69f0ecb516d8d572297e03a956 # v10.9
+        uses: lukka/run-cmake@76658db15ceac8e3f1de7c7f700a7d824914048a # v10.10
         with:
           configurePreset: release-windows
           buildPreset: release-windows
@@ -194,7 +194,7 @@ jobs:
           VCPKG_BINARY_SOURCES: "clear;files,C:\\vcpkg-cache,readwrite"
 
       - name: Upload artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ github.event.repository.name }}
           path: |
@@ -304,7 +304,7 @@ jobs:
         uses: ./.github/actions/setup-vcpkg
 
       - name: Configure
-        uses: lukka/run-cmake@5d55ea7949e25f69f0ecb516d8d572297e03a956 # v10.9
+        uses: lukka/run-cmake@76658db15ceac8e3f1de7c7f700a7d824914048a # v10.10
         with:
           configurePreset: tidy-windows
         env:
